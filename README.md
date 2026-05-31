@@ -1,18 +1,35 @@
 # Auto Parts Hub
 
-Auto Parts Hub is a simple inventory web app for a small Mercedes auto-parts shop. It helps you find parts quickly by name, model code such as `W211` or `W210`, synonyms, and storage box code. The app manages products, boxes, stock quantities, manual sale carts, stock movement history, Excel import/export, low-stock lists, and QR codes for box pages.
+Inventory web app for a small auto-parts shop.
 
-This is not a cashier, payment, tax, invoice, or ERP system.
+The app helps find and manage parts by product name, model code, synonym, or storage box. It is designed for a manual warehouse workflow where parts are stored in physical boxes and updated by hand.
+
+## Features
+
+* Product search by name, model code, synonym, and box code
+* Storage box management
+* Stock quantity tracking
+* Manual sale cart
+* Stock movement history
+* Low-stock overview
+* Excel import/export
+* QR links for box pages
+
+This is not a cashier, tax, invoice, or full ERP system.
 
 ## Tech Stack
 
-- Next.js
-- TypeScript
-- Tailwind CSS
-- Prisma
-- PostgreSQL for Neon/Vercel
+* Next.js
+* TypeScript
+* Tailwind CSS
+* Prisma
+* PostgreSQL
+* Neon
+* Vercel
 
-## Install
+## Local Setup
+
+Install dependencies:
 
 ```bash
 npm install
@@ -24,26 +41,14 @@ Create a local environment file:
 copy .env.example .env
 ```
 
-Then replace the example values in `.env` with your Neon or PostgreSQL connection strings.
-
-## Environment Variables
-
-`DATABASE_URL` is the pooled connection string used by the app and Vercel.
-
-`DIRECT_URL` is the direct connection string used by Prisma for `db push`, migrations, and schema changes when pooling is enabled.
-
-Example Neon values:
+Add your PostgreSQL connection strings:
 
 ```env
-DATABASE_URL="postgresql://USER:PASSWORD@HOST.neon.tech/DBNAME?sslmode=require&pgbouncer=true"
-DIRECT_URL="postgresql://USER:PASSWORD@HOST.neon.tech/DBNAME?sslmode=require"
+DATABASE_URL=your_pooled_database_url
+DIRECT_URL=your_direct_database_url
 ```
 
-Do not commit `.env`, database passwords, `.next`, or `node_modules`.
-
-## Prepare Database
-
-Generate Prisma client, create/update the PostgreSQL tables, and seed 50 empty boxes from `B-001` to `B-050`:
+Prepare the database:
 
 ```bash
 npm run prisma:generate
@@ -51,7 +56,7 @@ npm run prisma:push
 npm run prisma:seed
 ```
 
-## Run Locally
+Run the app:
 
 ```bash
 npm run dev
@@ -67,84 +72,33 @@ http://localhost:3000
 
 ```bash
 npm run build
-```
-
-For production preview after a build:
-
-```bash
 npm run start
-```
-
-## Useful Commands
-
-```bash
-npm run lint
-npm run prisma:push
-npm run prisma:seed
-npm run studio
 ```
 
 ## Project Structure
 
 ```text
 app/                  Next.js pages and API routes
-components/           Reusable UI components
-lib/                  Prisma client, queries, server actions, search, import logic
-prisma/schema.prisma  PostgreSQL database models
-prisma/seed.ts        Empty B-001 to B-050 box seed
-public/               Avangard logo and static assets
+components/           UI components
+lib/                  Prisma client, queries, actions, import logic
+prisma/schema.prisma  Database schema
+prisma/seed.ts        Initial storage box seed
+public/               Static assets
 ```
 
-## Excel Import
+## Deployment
 
-Product columns:
+The project is deployed with Vercel and uses Neon PostgreSQL for persistent data.
 
-```text
-name, category, synonyms, description, purchasePrice, sellingPrice, minStock
+Environment variables required in Vercel:
+
+```env
+DATABASE_URL
+DIRECT_URL
 ```
 
-Box columns:
+## Links
 
-```text
-code, locationNote, description
-```
+Live Demo: https://auto-parts-hub-smoky.vercel.app/
+GitHub: https://github.com/abbasovdu1-ux/auto-parts-hub
 
-Stock columns:
-
-```text
-productName, boxCode, quantity, sellingPrice
-```
-
-The stock import creates missing products and boxes, updates existing product + box quantities, and writes `IMPORT` records to stock history when quantities change.
-
-## Deploy To Vercel
-
-You can deploy the app to Vercel for a free public `*.vercel.app` link:
-
-1. Push this repository to GitHub.
-2. Create a Neon PostgreSQL database.
-3. Copy the pooled connection string to `DATABASE_URL`.
-4. Copy the direct connection string to `DIRECT_URL`.
-5. Go to Vercel and choose **Add New Project**.
-6. Import the GitHub repository.
-7. Add `DATABASE_URL` and `DIRECT_URL` in Vercel environment variables.
-8. Set the install command to `npm install`.
-9. Set the build command to `npm run build`.
-10. Deploy.
-
-After the first deploy, run the database setup from your laptop with the same Neon URLs:
-
-```bash
-npm run prisma:push
-npm run prisma:seed
-```
-
-## QR Codes
-
-Each box has a page like:
-
-```text
-/boxes/B-001
-```
-
-The box page can generate a QR code for that URL. After Vercel deployment, QR codes can point to the public Vercel URL.
