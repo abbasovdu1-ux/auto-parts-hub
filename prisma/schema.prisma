@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id            String         @id @default(cuid())
+  name          String         @unique
+  category      String?
+  synonyms      String?
+  description   String?
+  purchasePrice Float?
+  sellingPrice  Float?
+  minStock      Int            @default(0)
+  imageUrl      String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  stockItems    StockItem[]
+  movements     StockMovement[]
+  saleCartItems SaleCartItem[]
+}
+
+model StorageBox {
+  id                String          @id @default(cuid())
+  code              String          @unique
+  locationNote      String?
+  description       String?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  stockItems        StockItem[]
+  movements         StockMovement[] @relation("MovementSourceBox")
+  incomingMovements StockMovement[] @relation("MovementTargetBox")
+  saleCartItems     SaleCartItem[]
+}
+
+model StockItem {
+  id           String     @id @default(cuid())
+  productId    String
+  storageBoxId String
+  quantity     Int        @default(0)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  product      Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  storageBox   StorageBox @relation(fields: [storageBoxId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, storageBoxId])
+  @@index([storageBoxId])
+}
+
+model StockMovement {
+  id                 String        @id @default(cuid())
+  productId          String
+  storageBoxId       String?
+  targetStorageBoxId String?
+  type               MovementType
+  quantity           Int
+  note               String?
+  createdAt          DateTime      @default(now())
+  product            Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  storageBox         StorageBox?   @relation("MovementSourceBox", fields: [storageBoxId], references: [id], onDelete: SetNull)
+  targetStorageBox   StorageBox?   @relation("MovementTargetBox", fields: [targetStorageBoxId], references: [id], onDelete: SetNull)
+
+  @@index([productId])
+  @@index([storageBoxId])
+  @@index([targetStorageBoxId])
+  @@index([type])
+  @@index([createdAt])
+}
+
+model SaleCart {
+  id        String         @id @default(cuid())
+  status    SaleCartStatus @default(OPEN)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  items     SaleCartItem[]
+}
+
+model SaleCartItem {
+  id                   String     @id @default(cuid())
+  saleCartId           String
+  productId            String
+  storageBoxId         String
+  quantity             Int
+  sellingPriceSnapshot Float?
+  saleCart             SaleCart   @relation(fields: [saleCartId], references: [id], onDelete: Cascade)
+  product              Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  storageBox           StorageBox @relation(fields: [storageBoxId], references: [id], onDelete: Cascade)
+
+  @@unique([saleCartId, productId, storageBoxId])
+  @@index([productId])
+  @@index([storageBoxId])
+}
+
+enum MovementType {
+  ADD
+  SALE
+  REMOVE
+  CORRECTION
+  MOVE
+  IMPORT
+}
+
+enum SaleCartStatus {
+  OPEN
+  COMPLETED
+  CANCELLED
+}

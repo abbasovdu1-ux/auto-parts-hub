@@ -1,0 +1,15 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#121A2A"/>
+  <path d="M0 490C170 390 295 475 450 410C620 338 706 208 891 235C1037 256 1123 356 1200 316V630H0V490Z" fill="#1C273B"/>
+  <rect x="146" y="90" width="908" height="450" rx="32" fill="white"/>
+  <g transform="translate(230 178)">
+    <path d="M88 0L164.2 26.8C171.3 29.3 176 36 176 43.5V101.4C176 139.1 152.2 172.7 116.7 185.2L88 195.3L59.3 185.2C23.8 172.7 0 139.1 0 101.4V43.5C0 36 4.7 29.3 11.8 26.8L88 0Z" fill="#121A2A"/>
+    <path d="M88 16L155 39.6V101.4C155 130.3 136.8 156 109.6 165.6L88 173.2L66.4 165.6C39.2 156 21 130.3 21 101.4V39.6L88 16Z" stroke="#F28C28" stroke-width="10"/>
+    <path d="M52 137L82 52H96L126 137H107.6L100.5 116.2H75.5L68.4 137H52Z" fill="white"/>
+    <path d="M88 52L67.5 140H108.5L88 52Z" stroke="#F28C28" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+  <text x="462" y="285" font-family="Inter, Arial, sans-serif" font-size="82" font-weight="900" letter-spacing="3" fill="#121A2A">AVANGARD</text>
+  <rect x="466" y="318" width="438" height="8" rx="4" fill="#F28C28"/>
+  <text x="466" y="382" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="7" fill="#455166">AUTO PARTS</text>
+  <text x="466" y="435" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="600" fill="#455166">Mercedes ehtiyat hissələri anbarı</text>
+</svg>
