@@ -5,6 +5,8 @@ import { movementTypeLabels } from "../../lib/labels";
 import { getMovements } from "../../lib/queries";
 import { PageHeader } from "../../components/PageHeader";
 
+export const dynamic = "force-dynamic";
+
 type MovementsPageProps = {
   searchParams?: {
     q?: string;

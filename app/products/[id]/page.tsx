@@ -8,6 +8,8 @@ import { PageHeader } from "../../../components/PageHeader";
 import { ProductForm } from "../../../components/ProductForm";
 import { AddStockForm, StockTools } from "../../../components/StockForms";
 
+export const dynamic = "force-dynamic";
+
 type ProductDetailProps = {
   params: { id: string };
   searchParams?: {

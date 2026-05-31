@@ -8,6 +8,8 @@ import { PageHeader } from "../../components/PageHeader";
 import { ProductForm } from "../../components/ProductForm";
 import { SubmitButton } from "../../components/SubmitButton";
 
+export const dynamic = "force-dynamic";
+
 type ProductsPageProps = {
   searchParams?: {
     q?: string;

@@ -8,6 +8,8 @@ import { FlashMessage } from "../../components/FlashMessage";
 import { PageHeader } from "../../components/PageHeader";
 import { SubmitButton } from "../../components/SubmitButton";
 
+export const dynamic = "force-dynamic";
+
 type BoxesPageProps = {
   searchParams?: {
     q?: string;

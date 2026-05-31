@@ -10,6 +10,8 @@ import { PageHeader } from "../../../components/PageHeader";
 import { AddStockForm, StockTools } from "../../../components/StockForms";
 import { SubmitButton } from "../../../components/SubmitButton";
 
+export const dynamic = "force-dynamic";
+
 type BoxDetailProps = {
   params: { code: string };
   searchParams?: {

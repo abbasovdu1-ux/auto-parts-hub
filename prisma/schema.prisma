@@ -3,22 +3,23 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model Product {
-  id            String         @id @default(cuid())
-  name          String         @unique
+  id            String          @id @default(cuid())
+  name          String          @unique
   category      String?
   synonyms      String?
   description   String?
   purchasePrice Float?
   sellingPrice  Float?
-  minStock      Int            @default(0)
+  minStock      Int             @default(0)
   imageUrl      String?
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
   stockItems    StockItem[]
   movements     StockMovement[]
   saleCartItems SaleCartItem[]
@@ -52,17 +53,17 @@ model StockItem {
 }
 
 model StockMovement {
-  id                 String        @id @default(cuid())
+  id                 String       @id @default(cuid())
   productId          String
   storageBoxId       String?
   targetStorageBoxId String?
   type               MovementType
   quantity           Int
   note               String?
-  createdAt          DateTime      @default(now())
-  product            Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
-  storageBox         StorageBox?   @relation("MovementSourceBox", fields: [storageBoxId], references: [id], onDelete: SetNull)
-  targetStorageBox   StorageBox?   @relation("MovementTargetBox", fields: [targetStorageBoxId], references: [id], onDelete: SetNull)
+  createdAt          DateTime     @default(now())
+  product            Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  storageBox         StorageBox?  @relation("MovementSourceBox", fields: [storageBoxId], references: [id], onDelete: SetNull)
+  targetStorageBox   StorageBox?  @relation("MovementTargetBox", fields: [targetStorageBoxId], references: [id], onDelete: SetNull)
 
   @@index([productId])
   @@index([storageBoxId])
