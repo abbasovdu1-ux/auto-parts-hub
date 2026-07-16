@@ -1,17 +1,11 @@
 <svg viewBox="0 0 100 104" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="gold" x1="18" y1="8" x2="87" y2="95" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F7D58A"/><stop offset=".5" stop-color="#D5A13B"/><stop offset="1" stop-color="#8F651D"/>
-    </linearGradient>
-    <filter id="shadow" x="-20" y="-20" width="140" height="150" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity=".38"/></filter>
+    <linearGradient id="gold" x1="18" y1="8" x2="87" y2="95" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF0BF"/><stop offset=".5" stop-color="#D9A43B"/><stop offset="1" stop-color="#8B611C"/></linearGradient>
+    <linearGradient id="graphite" x1="10" y1="8" x2="91" y2="98" gradientUnits="userSpaceOnUse"><stop stop-color="#343942"/><stop offset=".5" stop-color="#171A1F"/><stop offset="1" stop-color="#07080A"/></linearGradient>
   </defs>
-  <g filter="url(#shadow)">
-    <path d="M50 4L91 18.8C96.4 20.8 100 25.9 100 31.7V58.8C100 75.4 89.4 90.1 73.7 95.3L50 103L26.3 95.3C10.6 90.1 0 75.4 0 58.8V31.7C0 25.9 3.6 20.8 9 18.8L50 4Z" fill="#15171B"/>
-    <path d="M50 14.2L89 28.3V57.9C89 69.8 81.4 80.4 70 84.2L50 90.7L30 84.2C18.6 80.4 11 69.8 11 57.9V28.3L50 14.2Z" stroke="url(#gold)" stroke-width="5.2" stroke-linejoin="round"/>
-    <path d="M28.5 73L45.4 25H54.6L71.5 73H59.8L57.1 64H42.9L40.2 73H28.5Z" fill="url(#gold)"/>
-    <path d="M46 54.8H54L50 41.2L46 54.8Z" fill="#15171B"/>
-    <path d="M36.2 73H47.7L50 65.8L52.3 73H63.8L50 33.5L36.2 73Z" stroke="#F8E3AA" stroke-width="2.1" stroke-linejoin="round" opacity=".62"/>
-    <g transform="translate(59 52)"><path d="M14 0L16.3 4.2L21 3.4L21.8 8.1L26 10.5L23.4 14.5L26 18.5L21.8 20.9L21 25.6L16.3 24.8L14 29L11.7 24.8L7 25.6L6.2 20.9L2 18.5L4.6 14.5L2 10.5L6.2 8.1L7 3.4L11.7 4.2L14 0Z" fill="#202329" stroke="#D5A13B" stroke-width="2.2" stroke-linejoin="round"/><circle cx="14" cy="14.5" r="6.4" fill="#D5A13B"/><circle cx="14" cy="14.5" r="2.9" fill="#202329"/></g>
-    <g transform="translate(20 54)"><path d="M5 9.3L17.5 3L30 9.3L17.5 15.7L5 9.3Z" fill="#E0B453"/><path d="M5 9.3V23.4L17.5 30V15.7L5 9.3Z" fill="#9D7425"/><path d="M30 9.3V23.4L17.5 30V15.7L30 9.3Z" fill="#C69331"/><path d="M5 9.3L17.5 15.7M30 9.3L17.5 15.7M17.5 15.7V30" stroke="#F8E3AA" stroke-width="1.35" stroke-linecap="round" opacity=".65"/></g>
-  </g>
+  <path d="M50 4 91 18.8c5.4 2 9 7.1 9 12.9v27.1c0 16.6-10.6 31.3-26.3 36.5L50 103l-23.7-7.7C10.6 90.1 0 75.4 0 58.8V31.7c0-5.8 3.6-10.9 9-12.9L50 4Z" fill="url(#graphite)"/>
+  <path d="M50 14.2 89 28.3v29.6c0 11.9-7.6 22.5-19 26.3L50 90.7l-20-6.5c-11.4-3.8-19-14.4-19-26.3V28.3l39-14.1Z" stroke="url(#gold)" stroke-width="5.2" stroke-linejoin="round"/>
+  <path d="M28.5 73 45.4 25h9.2l16.9 48H59.8l-2.7-9H42.9l-2.7 9H28.5Z" fill="url(#gold)"/>
+  <path d="M46 54.8h8L50 41.2l-4 13.6Z" fill="#15171B"/>
+  <path d="M36.2 73h11.5l2.3-7.2 2.3 7.2h11.5L50 33.5 36.2 73Z" stroke="#FFF0BF" stroke-width="2.1" stroke-linejoin="round" opacity=".62"/>
 </svg>
