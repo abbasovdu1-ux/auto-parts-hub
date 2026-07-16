@@ -74,8 +74,8 @@ summary {
   .hero-band {
     @apply mb-6 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 text-white shadow-lg shadow-black/10;
     background:
-      radial-gradient(circle at 81% 48%, rgba(213, 161, 59, 0.13), transparent 24%),
-      linear-gradient(135deg, #09090b 0%, #151515 58%, #202020 100%);
+      radial-gradient(circle at 62% 37%, rgba(229, 185, 85, 0.12), transparent 31%),
+      linear-gradient(135deg, #08090b 0%, #101114 52%, #16181d 100%);
   }
 
   .hero-scene {
@@ -85,11 +85,12 @@ summary {
   .dashboard-stat { min-height: 104px; }
   .search-panel { min-height: 130px; border-color: rgba(213, 161, 59, 0.42); box-shadow: 0 10px 30px rgba(161, 113, 23, 0.07); }
 
-  .premium-shield { position: relative; display: grid; width: min(172px, 60%); aspect-ratio: 100 / 104; place-items: center; transform-style: preserve-3d; filter: drop-shadow(0 24px 19px rgba(0, 0, 0, 0.44)); will-change: transform; }
-  .premium-shield::before { position: absolute; inset: 9% 12% 3%; z-index: -1; border-radius: 48%; background: rgba(0, 0, 0, 0.62); content: ""; filter: blur(16px); transform: translateZ(-14px) translateY(14px); }
-  .premium-shield__mark { width: 100%; height: 100%; object-fit: contain; user-select: none; }
-  .premium-shield__reflection { position: absolute; inset: 7% 9%; overflow: hidden; border-radius: 45% 45% 40% 40% / 23% 23% 60% 60%; pointer-events: none; }
-  .premium-shield__reflection::after { position: absolute; top: -22%; left: -62%; width: 36%; height: 150%; background: linear-gradient(90deg, transparent, rgba(255, 219, 141, 0.08), rgba(255, 230, 176, 0.44), rgba(255, 219, 141, 0.08), transparent); content: ""; transform: skewX(-19deg); animation: shield-reflection 8s ease-in-out infinite; }
+  .premium-shield { position: relative; display: grid; width: min(154px, 56%); aspect-ratio: 120 / 124; place-items: center; transform-style: preserve-3d; filter: drop-shadow(0 22px 18px rgba(0, 0, 0, 0.42)); will-change: transform; }
+  .premium-shield::before { position: absolute; inset: 17% 14% 0; z-index: -1; border-radius: 46%; background: rgba(0, 0, 0, 0.66); content: ""; filter: blur(18px); transform: translateZ(-18px) translateY(15px); }
+  .premium-shield__mark { position: relative; z-index: 1; width: 100%; height: 100%; overflow: visible; user-select: none; }
+  .premium-shield__reflection { position: absolute; inset: 2% 3% 5%; z-index: 2; overflow: hidden; border-radius: 43% 43% 39% 39% / 20% 20% 56% 56%; pointer-events: none; }
+  .premium-shield__reflection::after { position: absolute; top: -28%; left: -68%; width: 30%; height: 162%; background: linear-gradient(90deg, transparent, rgba(255, 219, 141, 0.04), rgba(255, 240, 191, 0.34), rgba(255, 219, 141, 0.06), transparent); content: ""; transform: skewX(-18deg); animation: shield-reflection 7.6s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+  .premium-shield__cursor-glint { position: absolute; inset: 7% 9% 10%; z-index: 3; border-radius: 45% 45% 41% 41% / 19% 19% 55% 55%; background: linear-gradient(108deg, transparent 28%, rgba(255, 238, 180, 0.08) 40%, rgba(255, 249, 220, 0.72) 49%, rgba(255, 213, 111, 0.16) 57%, transparent 70%); opacity: 0.5; mix-blend-mode: screen; pointer-events: none; filter: blur(0.7px); transform-origin: center; }
 
   .table-cell {
     @apply px-3 py-2 align-top text-sm text-zinc-700 dark:text-zinc-300;
@@ -110,9 +111,9 @@ summary {
 }
 
 @keyframes shield-reflection {
-  0%, 68%, 100% { transform: translateX(0) skewX(-19deg); opacity: 0; }
-  74% { opacity: 0.72; }
-  89% { transform: translateX(560%) skewX(-19deg); opacity: 0.12; }
+  0%, 66%, 100% { transform: translateX(0) skewX(-18deg); opacity: 0; }
+  73% { opacity: 0.52; }
+  91% { transform: translateX(610%) skewX(-18deg); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -122,7 +123,8 @@ summary {
     transition-duration: 1ms !important;
   }
 
-  .premium-shield__reflection::after { animation: none; }
+  .premium-shield__reflection::after,
+  .premium-shield__cursor-glint { animation: none; opacity: 0; }
 }
 
 @layer utilities {
