@@ -1,7 +1,8 @@
 "use client";
 
-import { useFormStatus } from "react-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
+import { useFormStatus } from "react-dom";
 
 type SubmitButtonProps = {
   children: ReactNode;
@@ -10,16 +11,20 @@ type SubmitButtonProps = {
   disabled?: boolean;
 };
 
-export function SubmitButton({ children, className = "", pendingText = "Yadda saxlanılır...", disabled }: SubmitButtonProps) {
+export function SubmitButton({ children, className = "", pendingText = "Saving...", disabled }: SubmitButtonProps) {
   const { pending } = useFormStatus();
+  const shouldReduceMotion = useReducedMotion();
+  const buttonClass = className || "primary-button";
 
   return (
-    <button
+    <motion.button
       type="submit"
       disabled={pending || disabled}
-      className={`inline-flex min-h-10 items-center justify-center rounded-md bg-zinc-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-zinc-700 disabled:cursor-not-allowed disabled:bg-zinc-300 ${className}`}
+      whileTap={shouldReduceMotion || disabled ? undefined : { scale: 0.97 }}
+      transition={{ type: "spring", stiffness: 520, damping: 26 }}
+      className={`${buttonClass} disabled:cursor-not-allowed disabled:opacity-50`}
     >
       {pending ? pendingText : children}
-    </button>
+    </motion.button>
   );
 }
